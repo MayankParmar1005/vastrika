@@ -1,0 +1,151 @@
+<section class="hero" aria-labelledby="hero-title">
+  <img
+    class="hero__image"
+    src="/images/home/hero-wedding-edit.webp"
+    alt="Two women in richly coloured traditional sarees beneath a garden canopy"
+    width="2200"
+    height="3297"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <span class="hero__shade" aria-hidden="true"></span>
+  <div class="hero__copy container">
+    <p class="eyebrow">The VASTRIKA point of view</p>
+    <h1 id="hero-title">Elegance Beyond <em>Tradition</em></h1>
+    <p class="hero__intro">Discover sarees woven with heritage, crafted for your most beautiful moments.</p>
+    <a class="button button-light" routerLink="/products">Explore Collection <span aria-hidden="true">↗</span></a>
+  </div>
+  <span class="hero__signature" aria-hidden="true">V · 01</span>
+</section>
+
+<section class="category-section section-space" id="shop-categories" aria-labelledby="category-heading">
+  <div class="container">
+    <div class="section-heading section-heading--row">
+      <div>
+        <p class="eyebrow">A considered selection</p>
+        <h2 id="category-heading">Shop by collection</h2>
+      </div>
+      <p class="section-heading__aside">Find the weave that feels like you.</p>
+    </div>
+    <div class="category-grid">
+      @for (category of categories(); track category.route; let index = $index) {
+        <a class="category-card" [class.category-card--wide]="index === 0 || index === 5" [routerLink]="category.route">
+          <img [src]="category.image" [alt]="category.imageAlt" width="900" height="1200" loading="lazy" decoding="async" />
+          <span class="category-card__shade" aria-hidden="true"></span>
+          <span class="category-card__copy">
+            <span class="category-card__index">0{{ index + 1 }}</span>
+            <span class="category-card__name">{{ category.name }}</span>
+            <span class="category-card__explore">Explore <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="collections-section section-space" aria-labelledby="collections-heading">
+  <div class="container">
+    <div class="section-heading section-heading--row">
+      <div>
+        <p class="eyebrow">Curated for the moments that matter</p>
+        <h2 id="collections-heading">Edits with a point of view</h2>
+      </div>
+      <a class="text-link" routerLink="/products">Explore all edits <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="collection-grid">
+      @for (collection of collections; track collection.title; let index = $index) {
+        <a class="collection-card" [class.collection-card--first]="index === 0" [routerLink]="collection.route">
+          <img [src]="collection.image" [alt]="collection.imageAlt" width="1400" height="1867" loading="lazy" decoding="async" />
+          <span class="collection-card__shade" aria-hidden="true"></span>
+          <span class="collection-card__copy">
+            <span class="eyebrow">{{ collection.eyebrow }}</span>
+            <span class="collection-card__title">{{ collection.title }}</span>
+            <span class="collection-card__description">{{ collection.description }}</span>
+            <span class="collection-card__link">Discover the edit <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="product-section section-space" aria-labelledby="collection-heading">
+  <div class="container">
+    <div class="section-heading section-heading--row">
+      <div>
+        <p class="eyebrow">Woven with intention</p>
+        <h2 id="collection-heading">The VASTRIKA Collection</h2>
+      </div>
+      <a class="text-link" routerLink="/products">View the collection <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="story-section section-space" aria-labelledby="story-heading">
+  <div class="container story-layout">
+    <div class="story-image story-image--main">
+      <img src="/images/home/story-craft.webp" alt="A model in a richly coloured silk saree, photographed against a deep red studio backdrop" width="1100" height="730" loading="lazy" decoding="async" />
+      <span class="story-image__note">Made to be kept</span>
+    </div>
+    <div class="story-copy">
+      <p class="eyebrow">A little about us</p>
+      <h2 id="story-heading">Rooted in craft.<br /><em>Made for your story.</em></h2>
+      <p>At Vastrika, we believe a saree is more than what you wear. It carries a place, a maker’s skill, a mother’s memory, and the feeling of being entirely yourself.</p>
+      <p>We bring together thoughtful Indian craftsmanship and modern sensibility, choosing each drape for the detail you notice and the years you’ll love it.</p>
+      <a class="text-link" routerLink="/about-us">Get to know Vastrika <span aria-hidden="true">↗</span></a>
+      <span class="story-copy__ornament" aria-hidden="true">V</span>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-section section-space" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="section-heading section-heading--center">
+      <p class="eyebrow">Kind words, kept close</p>
+      <h2 id="testimonials-heading">Worn with feeling</h2>
+    </div>
+    <p class="testimonial-note">Sample customer stories shown for demonstration.</p>
+    <div class="testimonial-grid">
+      @for (review of testimonials; track review.name) {
+        <figure class="testimonial-card">
+          <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“{{ review.quote }}”</blockquote>
+          <figcaption>
+            <span class="testimonial-card__name">{{ review.name }}</span>
+            <span>{{ review.location }} · {{ review.occasion }}</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="home-newsletter section-space" aria-labelledby="newsletter-heading">
+  <div class="home-newsletter__inner container">
+    <div class="home-newsletter__copy">
+      <p class="eyebrow">Letters from Vastrika</p>
+      <h2 id="newsletter-heading">A little beauty<br />in your inbox.</h2>
+      <p>Be first to hear about new arrivals, the hands behind the weave, and stories worth keeping.</p>
+    </div>
+    <div class="home-newsletter__form-wrap">
+      @if (newsletterSubmitted()) {
+        <p class="home-newsletter__success" role="status">Thank you for joining us. This is a demo signup; no email has been sent.</p>
+      } @else {
+        <form [formGroup]="newsletterForm" (ngSubmit)="subscribe()" novalidate>
+          <label class="sr-only" for="home-newsletter-email">Email address</label>
+          <input id="home-newsletter-email" type="email" formControlName="email" placeholder="Your email address" autocomplete="email" [attr.aria-invalid]="newsletterForm.controls.email.invalid && newsletterForm.controls.email.touched" />
+          <button type="submit">Join us <span aria-hidden="true">↗</span></button>
+          @if (newsletterForm.controls.email.invalid && newsletterForm.controls.email.touched) {
+            <span class="home-newsletter__error" role="alert">Please enter a valid email address.</span>
+          }
+        </form>
+      }
+      <p class="home-newsletter__privacy">Thoughtful notes only. Unsubscribe whenever you like.</p>
+    </div>
+  </div>
+</section>

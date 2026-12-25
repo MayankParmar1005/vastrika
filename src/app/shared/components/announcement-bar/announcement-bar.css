@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.announcement {
+  min-height: 2.25rem;
+  display: grid;
+  place-items: center;
+  padding: 0.4rem 1rem;
+  color: var(--color-white);
+  background: var(--color-burgundy);
+}
+
+.announcement a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-align: center;
+}
+
+.announcement__message {
+  font-weight: 600;
+}
+
+.announcement__detail {
+  color: #f1e5d2;
+}
+
+.announcement__divider {
+  width: 1px;
+  height: 0.8rem;
+  background: rgb(255 255 255 / 40%);
+}
+
+.announcement__arrow {
+  color: var(--color-gold);
+  transition: transform 180ms ease;
+}
+
+.announcement a:hover .announcement__arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 520px) {
+  .announcement a {
+    gap: 0.45rem;
+    font-size: 0.6rem;
+  }
+
+  .announcement__divider,
+  .announcement__message {
+    display: none;
+  }
+}

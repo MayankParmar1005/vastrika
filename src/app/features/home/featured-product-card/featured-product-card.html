@@ -1,0 +1,45 @@
+<article class="product-card" [class.product-card--listing]="presentation() === 'listing'">
+  <div class="product-card__media">
+    <a class="product-card__image-link" [routerLink]="['/product', product().slug]" [attr.aria-label]="'View ' + product().name">
+      <img
+        [src]="product().images[0].url"
+        [alt]="product().images[0].alt"
+        width="700"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    @if (product().isNewArrival || product().isBestSeller) {
+      <span class="product-card__badge">{{ product().isNewArrival ? 'New Arrival' : 'Best Seller' }}</span>
+    }
+    <button
+      class="product-card__wish"
+      type="button"
+      disabled
+      [attr.aria-label]="'Wishlist coming in Phase 5 for ' + product().name"
+      title="Wishlist coming in Phase 5"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 8.7c0 4.1-8.4 10.2-8.4 10.2S3.6 12.8 3.6 8.7a4.2 4.2 0 0 1 7.5-2.6l.9 1.1.9-1.1a4.2 4.2 0 0 1 7.5 2.6Z" /></svg>
+    </button>
+    @if (availability() === 'out-of-stock') { <span class="product-card__stock">Out of stock</span> }
+    @else if (availability() === 'low-stock') { <span class="product-card__stock">Only {{ product().stockQuantity }} left</span> }
+    @if (presentation() === 'listing') { <button class="product-card__view" type="button" (click)="openQuick($event)">Quick view</button> } @else { <a class="product-card__view" [routerLink]="['/product', product().slug]">View details</a> }
+  </div>
+  <div class="product-card__info">
+    <p class="product-card__weave">{{ product().shortDescription }}</p>
+    <h3><a [routerLink]="['/product', product().slug]">{{ product().name }}</a></h3>
+    @if (presentation() === 'listing') { <p class="product-card__rating">@if (product().reviewCount > 0) { <span aria-hidden="true">★</span> {{ product().rating.toFixed(1) }} · {{ product().reviewCount }} mock reviews } @else { No reviews yet }</p> }
+    <div class="product-card__price">
+      <span>{{ formattedPrice() }}</span>
+      @if (formattedOriginalPrice(); as original) {
+        <del>{{ original }}</del>
+      }
+      @if (discountPercent(); as discount) {
+        <span class="product-card__discount">{{ discount }}% off</span>
+      }
+    </div>
+  </div>
+</article>
+
+@if (quickOpen()) { <app-product-quick-view [product]="product()" (close)="closeQuick()" /> }
