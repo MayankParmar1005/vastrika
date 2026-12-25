@@ -1,5 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+
+import { SearchOverlayComponent } from '../search-overlay/search-overlay';
 
 interface NavigationItem {
   label: string;
@@ -8,12 +10,11 @@ interface NavigationItem {
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, SearchOverlayComponent],
   templateUrl: './site-header.html',
   styleUrl: './site-header.css',
 })
 export class SiteHeaderComponent {
-  private readonly router = inject(Router);
   protected readonly menuOpen = signal(false);
   protected readonly searchOpen = signal(false);
   protected readonly wishlistCount = signal(0);
@@ -41,12 +42,8 @@ export class SiteHeaderComponent {
     this.searchOpen.update((open) => !open);
   }
 
-  protected submitSearch(event: SubmitEvent, query: string): void {
-    event.preventDefault();
-    const term = query.trim();
-    if (!term) return;
-
+  protected closeSearch(): void {
     this.searchOpen.set(false);
-    void this.router.navigate(['/products'], { queryParams: { search: term } });
+    setTimeout(() => document.querySelector<HTMLButtonElement>('.search-toggle')?.focus());
   }
 }

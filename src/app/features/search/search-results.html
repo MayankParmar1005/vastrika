@@ -1,0 +1,11 @@
+<main class="catalogue container" aria-labelledby="search-results-title">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Search</span></nav>
+  <header class="catalogue__heading"><p class="eyebrow">The VASTRIKA edit</p><h1 id="search-results-title">@if (query()) { Search results for “{{ query() }}” } @else { Search our collection }</h1><p aria-live="polite" aria-atomic="true">{{ products().length }} {{ products().length === 1 ? 'saree' : 'sarees' }} found for your search.</p></header>
+  @if (products().length) {
+    <div class="catalogue__toolbar"><span class="catalogue__count">{{ products().length }} {{ products().length === 1 ? 'saree' : 'sarees' }}</span></div>
+    <section class="search-results__products" aria-label="Search results"><div class="catalogue__grid">@for (product of displayed(); track product.id) { <app-product-card [product]="product" presentation="listing" /> }</div>
+    @if (visibleCount() < products().length) { <div class="catalogue__load"><button class="button button-outline" type="button" (click)="visibleCount.update(count => count + 12)">Load more sarees</button></div> }</section>
+  } @else {
+    <section class="catalogue__status"><h2>We couldn't find a match.</h2>@if (query()) { <p>No results for “{{ query() }}”. Check your spelling or try a different fabric, colour or category.</p> } @else { <p>Try searching for a fabric, colour or category.</p> }<a class="button button-primary" routerLink="/products">Explore All Sarees</a><div class="search-results__links">@for (category of catalogue.categories().slice(0, 4); track category.id) { <a [routerLink]="['/category', category.slug]">{{ category.name }}</a> }</div></section>
+  }
+</main>

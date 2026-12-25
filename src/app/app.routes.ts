@@ -8,6 +8,7 @@ export const routes: Routes = [
     component: StorefrontLayoutComponent,
     children: [
       { path: '', loadComponent: () => import('./features/home/home-page').then((m) => m.HomePageComponent) },
+      { path: 'search', loadComponent: () => import('./features/search/search-results').then((m) => m.SearchResultsComponent) },
       { path: 'products', loadComponent: () => import('./features/catalogue/product-listing-page').then((m) => m.ProductListingPageComponent) },
       { path: 'category/:slug', loadComponent: () => import('./features/catalogue/product-listing-page').then((m) => m.ProductListingPageComponent) },
       { path: 'product/:slug', loadComponent: () => import('./features/catalogue/product-detail-placeholder-page').then((m) => m.ProductDetailPlaceholderPageComponent) },

@@ -45,15 +45,7 @@
     </div>
   </div>
 
-  @if (searchOpen()) {
-    <form class="search-panel" id="site-search" role="search" (submit)="submitSearch($event, searchInput.value)">
-      <label class="sr-only" for="header-search">Search sarees</label>
-      <input #searchInput id="header-search" type="search" placeholder="Search sarees, weaves, occasions…" />
-      <button type="submit" aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
-      </button>
-    </form>
-  }
+  @if (searchOpen()) { <app-search-overlay (close)="closeSearch()" /> }
 
   <nav
     class="primary-navigation"
